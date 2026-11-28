@@ -5,14 +5,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with: { java-version: '17', distribution: 'temurin' }
-      - uses: android-actions/setup-android@v3
+
       - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.5
 
       - name: Create Android App from your index.html
         run: |
-          mkdir -p app/src/main/assets app/src/main/java/com/fox/chat app/src/main/res/layout
+          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          mkdir -p app/src/main/assets app/src/main/java/com/fox/chat
           cp index.html app/src/main/assets/index.html
 
           cat > settings.gradle <<'EOF'
